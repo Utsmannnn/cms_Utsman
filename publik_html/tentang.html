@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Fakultas - EventFTI</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0d6efd;
+            --btn-orange: #f39c12;
+        }
+        .navbar {
+            background-color: #1a1a1a !important;
+            padding: 15px 0;
+        }
+        .btn-orange {
+            background-color: var(--btn-orange);
+            color: white;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+        .about-card {
+            border: none;
+            border-radius: 16px;
+            background-color: #ffffff;
+        }
+        .prodi-box {
+            border-left: 4px solid var(--primary-blue);
+            background-color: #f8f9fa;
+            border-radius: 0 8px 8px 0;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- NAVBAR UTAMA -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4 text-white" href="index.html">Event<span class="text-primary">FTI</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto text-uppercase fw-semibold" style="font-size: 0.85rem;">
+                    <li class="nav-item"><a class="nav-link text-white-50" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50" href="event.html">Kejuaraan</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50" href="pendaftaran.html">Pendaftaran</a></li>
+                    <li class="nav-item"><a class="nav-link active text-white" href="tentang.html">Tentang Fakultas</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50" href="informasi.html">Informasi</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50" href="kontak.html">Kontak</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="#" class="text-white text-decoration-none me-2 btn btn-link small">Masuk</a>
+                    <a href="pendaftaran.html" class="btn btn-orange px-3 py-1.5 text-uppercase small">Daftar</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HEADER SECTION -->
+    <section class="bg-white py-4 shadow-sm mb-5">
+        <div class="container text-start">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-2">
+                    <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Beranda</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Tentang Fakultas</li>
+                </ol>
+            </nav>
+            <h1 class="fw-bold text-dark mb-0">Profil Lengkap Fakultas</h1>
+        </div>
+    </section>
+
+    <!-- KONTEN UTAMA PROFILE -->
+    <main class="container mb-5">
+        <div class="row g-4">
+            
+            <!-- Profil Utama Berdasarkan Situs Resmi UMBY -->
+            <div class="col-lg-12">
+                <div class="card about-card shadow-sm p-4 p-md-5 mb-4">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <span class="text-uppercase text-primary fw-bold small d-block mb-1">Introduction</span>
+                            <h3 class="fw-bold text-dark mb-3">Fakultas Teknologi Informasi (FTI)</h3>
+                            <p class="text-secondary leading-relaxed mb-4">
+                                Fakultas Teknologi Informasi Universitas Mercu Buana Yogyakarta didirikan dengan tujuan menghasilkan sarjana yang profesional, berintegritas, dan inovatif di bidang teknologi informasi global. FTI UMBY terus berkembang secara dinamis guna menyelaraskan kurikulum pendidikan dengan kompetensi esensial yang dibutuhkan oleh industri digital masa kini.
+                            </p>
+                            <!-- TAUTAN MENUJU WEB RESMI FTI -->
+                            <a href="https://fti.mercubuana-yogya.ac.id/" target="_blank" class="btn btn-outline-primary fw-semibold rounded-3 px-4 py-2 small">
+                                <i class="bi bi-box-arrow-up-right me-2"></i>Kunjungi Website Resmi FTI UMBY
+                            </a>
+                        </div>
+                        <div class="col-lg-4 text-center mt-4 mt-lg-0">
+                            <!-- Placeholder Logo Kampus Resmi -->
+                            <div class="p-5 bg-light rounded-4 border border-dashed d-flex flex-column align-items-center justify-content-center">
+                                <i class="bi bi-mortarboard-fill text-primary display-2"></i>
+                                <span class="fw-bold text-dark mt-2">FTI UMBY</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visi & Misi Resmi -->
+            <div class="col-md-6">
+                <div class="card about-card shadow-sm p-4 h-100">
+                    <h5 class="fw-bold text-dark mb-3"><i class="bi bi-eye-fill text-primary me-2"></i>Visi</h5>
+                    <p class="text-muted small lh-lg">
+                        Menjadi Fakultas Teknologi Informasi yang unggul, berdaya saing nasional, dan berwawasan global dalam pengembangan ilmu pengetahuan dan teknologi berlandaskan nilai-nilai kewirausahaan pada tahun 2030.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card about-card shadow-sm p-4 h-100">
+                    <h5 class="fw-bold text-dark mb-3"><i class="bi bi-bullseye text-primary me-2"></i>Misi</h5>
+                    <ul class="text-muted small ps-3 mb-0 lh-lg">
+                        <li class="mb-2">Menyelenggarakan pendidikan dan pengajaran yang berkualitas di bidang teknologi informasi untuk menghasilkan lulusan yang kompeten dan berjiwa technopreneur.</li>
+                        <li class="mb-2">Melaksanakan penelitian dan pengkajian ilmiah inovatif yang berkontribusi nyata pada perkembangan teknologi industri global.</li>
+                        <li>Menyelenggarakan pengabdian masyarakat berbasis pemanfaatan teknologi informasi guna meningkatkan kesejahteraan dan produktivitas masyarakat.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Program Studi di Bawah Naungan FTI UMBY -->
+            <div class="col-lg-12 mt-5">
+                <h4 class="fw-bold text-dark mb-4 text-start"><i class="bi bi-journals text-primary me-2"></i>Program Studi Pilihan</h4>
+                <div class="row g-4 text-start">
+                    <!-- Prodi 1 -->
+                    <div class="col-md-6">
+                        <div class="p-4 prodi-box shadow-sm">
+                            <h5 class="fw-bold text-dark mb-2">S1 - Informatika</h5>
+                            <p class="text-muted small mb-0">Fokus pada pengembangan rekayasa perangkat lunak, pemrograman web/mobile, keamanan siber (cyber security), jaringan komputer, dan implementasi kecerdasan buatan (Artificial Intelligence).</p>
+                        </div>
+                    </div>
+                    <!-- Prodi 2 -->
+                    <div class="col-md-6">
+                        <div class="p-4 prodi-box shadow-sm">
+                            <h5 class="fw-bold text-dark mb-2">S1 - Sistem Informasi</h5>
+                            <p class="text-muted small mb-0">Menitikberatkan pada tata kelola data bisnis, analisis sistem informasi korporat, manajemen database (DBMS), visualisasi analitik, serta integrasi teknologi informasi dalam proses wirausaha digital.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white text-dark pt-5 pb-4 border-top">
+        <div class="container text-start">
+            <div class="row g-4">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h2 class="fw-bold mb-1 text-dark">EVENT<span class="text-primary">FTI</span></h2>
+                    <span class="text-uppercase fw-bold text-muted mb-3 d-block" style="font-size: 0.75rem; letter-spacing: 1.5px;">Ekosistem Kompetisi Digital</span>
+                    <p class="text-secondary small col-md-10 lh-base mb-4">Platform operasional untuk kejuaraan dan pembinaan teknologi Fakultas Teknologi Informasi dalam satu ekosistem digital yang lebih rapi[cite: 2].</p>
+                    <div class="text-secondary small lh-sm">
+                        <p class="mb-1 fw-semibold text-dark">Fakultas Teknologi Informasi UMBY</p>
+                        <p class="mb-3 text-uppercase">KAMPUS 3 UNIVERSITAS MERCU BUANA YOGYAKARTA, KABUPATEN SLEMAN, DI YOGYAKARTA</p>
+                        <p class="mb-1">support@eventfti.id</p>
+                        <p class="mb-0">0822-2703-9899</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <h6 class="fw-bold text-dark mb-3">Navigasi</h6>
+                    <ul class="list-unstyled d-grid gap-2 small">
+                        <li><a href="index.html" class="text-secondary text-decoration-none">Beranda</a></li>
+                        <li><a href="event.html" class="text-secondary text-decoration-none">Kejuaraan</a></li>
+                        <li><a href="pendaftaran.html" class="text-secondary text-decoration-none">Pendaftaran</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <h6 class="fw-bold text-dark mb-3">Direktori Publik</h6>
+                    <ul class="list-unstyled d-grid gap-2 small">
+                        <li><a href="#" class="text-secondary text-decoration-none">Peringkat Nasional</a></li>
+                        <li><a href="tentang.html" class="text-secondary text-decoration-none">Tentang Fakultas</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <h6 class="fw-bold text-dark mb-3">Bantuan</h6>
+                    <ul class="list-unstyled d-grid gap-2 small mb-3">
+                        <li><a href="#" class="text-secondary text-decoration-none">Kebijakan Privasi</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Masuk Admin</a></li>
+                    </ul>
+                    <div class="d-flex gap-2 pt-2">
+                        <a href="#" class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;"><i class="bi bi-instagram text-dark"></i></a>
+                        <a href="#" class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;"><i class="bi bi-globe text-dark"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4" style="color: #dee2e6;">
+            <div class="d-flex flex-wrap justify-content-between align-items-center small text-secondary">
+                <p class="mb-0">2026 &copy; EventFTI. Support by Fakultas Teknologi Informasi UMBY</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOMBOL MELAYANG -->
+    <div class="position-fixed bottom-0 end-0 m-4 d-flex align-items-center gap-2" style="z-index: 1050;">
+        <a href="https://wa.me/6282227039899" target="_blank" class="btn btn-success rounded-circle d-flex align-items-center justify-content-center shadow-lg" style="width: 56px; height: 56px; background-color: #2ecc71; border: none;"><i class="bi bi-whatsapp fs-3 text-white"></i></a>
+        <a href="#" class="btn btn-danger rounded-3 d-flex align-items-center justify-content-center shadow-lg" style="width: 42px; height: 42px; background-color: #e74c3c; border: none;"><i class="bi bi-arrow-up text-white fs-5"></i></a>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Kompetisi - EventFTI</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0d6efd;
+            --btn-orange: #f39c12;
+            --form-bg: #ffffff;
+        }
+        .navbar {
+            background-color: #1a1a1a !important;
+            padding: 15px 0;
+        }
+        .btn-orange {
+            background-color: var(--btn-orange);
+            color: white;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+        .registration-card {
+            background-color: var(--form-bg);
+            border: none;
+            border-radius: 16px;
+        }
+        .form-label {
+            font-size: 0.9rem;
+        }
+        .form-control, .form-select {
+            border-radius: 8px;
+            padding: 10px 15px;
+            border: 1px solid #ced4da;
+        }
+        .form-control:focus, .form-select:focus {
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- NAVBAR UTAMA -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4 text-white" href="index.html">Event<span class="text-primary">FTI</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto text-uppercase fw-semibold" style="font-size: 0.85rem;">
+                    <li class="nav-item"><a class="nav-link text-white-50" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50" href="event.html">Kejuaraan</a></li>
+                    <li class="nav-item"><a class="nav-link active text-white" href="pendaftaran.html">Pendaftaran</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50" href="tentang.html">Tentang Fakultas</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50" href="informasi.html">Informasi</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50" href="kontak.html">Kontak</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="#" class="text-white text-decoration-none me-2 btn btn-link small">Masuk</a>
+                    <a href="pendaftaran.html" class="btn btn-orange px-3 py-1.5 text-uppercase small">Daftar</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HEADER SECTION -->
+    <section class="bg-white py-4 shadow-sm mb-5">
+        <div class="container text-start">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-2">
+                    <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Beranda</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Pendaftaran</li>
+                </ol>
+            </nav>
+            <h1 class="fw-bold text-dark mb-0">Form Registrasi Kompetisi</h1>
+        </div>
+    </section>
+
+    <!-- FORMULIR PENDAFTARAN (Alur Validasi SIMPBTI) -->
+    <main class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                
+                <div class="card registration-card shadow-sm p-4 p-md-5">
+                    <div class="alert alert-warning border-0 shadow-sm mb-4 d-flex align-items-center gap-3" role="alert" style="background-color: #fff9e6; border-left: 4px solid #f39c12 !important; border-radius: 8px;">
+                        <i class="bi bi-exclamation-triangle-fill text-warning fs-4"></i>
+                        <div class="small text-dark">
+                            <strong>Pemberitahuan Penting:</strong> Pastikan seluruh data identitas (NIM, Nama, dan Email) diisi dengan benar untuk keperluan sinkronisasi otomatis ke pangkalan data piagam kejuaraan fakultas.
+                        </div>
+                    </div>
+
+                    <form action="#" method="POST" enctype="multipart/form-data">
+                        
+                        <!-- SEKSI 1: EVENT TARGET -->
+                        <h5 class="fw-bold text-dark mb-3"><i class="bi bi-trophy-fill text-primary me-2"></i>Kategori Kejuaraan</h5>
+                        <div class="mb-4">
+                            <label for="event_select" class="form-label text-muted fw-semibold">Pilih Kompetisi Kejuaraan</label>
+                            <select class="form-select" id="event_select" required>
+                                <option value="" selected disabled>-- Pilih Event Lomba Aktif --</option>
+                                <option value="1">INTERNATIONAL KSATRIA NUSANTARA PBTI SERIES 4 : BANDUNG</option>
+                                <option value="2">LOMBA DESAIN WEB NASIONAL FTI 2026</option>
+                                <option value="3">HACKATHON INOVASI APPLIED AI</option>
+                            </select>
+                        </div>
+
+                        <hr class="my-4 text-muted opacity-25">
+
+                        <!-- SEKSI 2: PROFIL MANAJER / PESERTA -->
+                        <h5 class="fw-bold text-dark mb-3"><i class="bi bi-person-badge-fill text-primary me-2"></i>Data Profil Pendaftar</h5>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="fullname" class="form-label text-muted fw-semibold">Nama Lengkap Sesuai KTM</label>
+                                <input type="text" class="form-control" id="fullname" placeholder="Masukkan nama lengkap Anda" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="nim" class="form-label text-muted fw-semibold">NIM (Nomor Induk Mahasiswa)</label>
+                                <input type="text" class="form-control" id="nim" placeholder="Contoh: 241210053" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label text-muted fw-semibold">Alamat Email Aktif</label>
+                                <input type="email" class="form-control" id="email" placeholder="contoh@student.mercubuana-yogya.ac.id" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="whatsapp" class="form-label text-muted fw-semibold">Nomor WhatsApp Aktif</label>
+                                <input type="tel" class="form-control" id="whatsapp" placeholder="Contoh: 081234567xxx" required>
+                            </div>
+                        </div>
+
+                        <hr class="my-4 text-muted opacity-25">
+
+                        <!-- SEKSI 3: BERKAS DOKUMEN -->
+                        <h5 class="fw-bold text-dark mb-3"><i class="bi bi-file-earmark-arrow-up-fill text-primary me-2"></i>Berkas Kelengkapan</h5>
+                        <div class="mb-4">
+                            <label for="attachment" class="form-label text-muted small fw-semibold">Unduh & Unggah Bukti Kartu Tanda Mahasiswa / Identitas Resmi (Format: PDF/JPG, Maksimal 2MB)</label>
+                            <input class="form-control" type="file" id="attachment" required>
+                        </div>
+
+                        <!-- TOMBOL SUBMIT AKSI -->
+                        <div class="d-grid gap-2 pt-2">
+                            <button type="submit" class="btn btn-primary btn-lg fw-semibold rounded-3 py-3 fs-6 shadow-sm"><i class="bi bi-check-circle-fill me-2"></i>Kirim Data dan Proses Registrasi</button>
+                            <a href="event.html" class="btn btn-light btn-lg text-secondary rounded-3 py-2 fs-6 mt-1">Batal</a>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER SAMA PERSIS SEPERTI SCREENSHOT SIMPBTI -->
+    <footer class="bg-white text-dark pt-5 pb-4 border-top">
+        <div class="container text-start">
+            <div class="row g-4">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h2 class="fw-bold mb-1 text-dark" style="letter-spacing: -1px;">EVENT<span class="text-primary">FTI</span></h2>
+                    <span class="text-uppercase fw-bold text-muted mb-3 d-block" style="font-size: 0.75rem; letter-spacing: 1.5px;">Ekosistem Kompetisi Digital</span>
+                    <p class="text-secondary small col-md-10 lh-base mb-4">
+                        Platform publik dan operasional untuk kejuaraan, dojang, ranking nasional, dan pembinaan teknologi Fakultas Teknologi Informasi dalam satu ekosistem digital yang lebih rapi.
+                    </p>
+                    <div class="text-secondary small lh-sm">
+                        <p class="mb-1 fw-semibold text-dark">Fakultas Teknologi Informasi UMBY</p>
+                        <p class="mb-3 text-uppercase">KAMPUS 3 UNIVERSITAS MERCU BUANA YOGYAKARTA, KABUPATEN SLEMAN, DI YOGYAKARTA</p>
+                        <p class="mb-1"><a href="mailto:support@eventfti.id" class="text-reset text-decoration-none">support@eventfti.id</a></p>
+                        <p class="mb-0">0822-2703-9899</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <h6 class="fw-bold text-dark mb-3">Navigasi</h6>
+                    <ul class="list-unstyled d-grid gap-2 small">
+                        <li><a href="index.html" class="text-secondary text-decoration-none">Beranda</a></li>
+                        <li><a href="event.html" class="text-secondary text-decoration-none">Kejuaraan</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Dojang</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Galeri Kejuaraan</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <h6 class="fw-bold text-dark mb-3">Direktori Publik</h6>
+                    <ul class="list-unstyled d-grid gap-2 small">
+                        <li><a href="#" class="text-secondary text-decoration-none">Peringkat Nasional</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Kenaikan Tingkat</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Verifikasi Piagam</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Kontak</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <h6 class="fw-bold text-dark mb-3">Bantuan</h6>
+                    <ul class="list-unstyled d-grid gap-2 small mb-3">
+                        <li><a href="#" class="text-secondary text-decoration-none">Bantuan</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Kebijakan Privasi</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Masuk Admin</a></li>
+                    </ul>
+                    <div class="d-flex gap-2 pt-2">
+                        <a href="#" class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px; border-color: #dee2e6;"><i class="bi bi-instagram text-dark"></i></a>
+                        <a href="#" class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px; border-color: #dee2e6;"><i class="bi bi-globe text-dark"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4" style="color: #dee2e6;">
+            <div class="d-flex flex-wrap justify-content-between align-items-center small text-secondary">
+                <p class="mb-0">2026 &copy; EventFTI. Support by Fakultas Teknologi Informasi UMBY</p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-reset text-decoration-none">Privasi</a>
+                    <a href="#" class="text-reset text-decoration-none">Ketentuan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOMBOL MELAYANG (FLOATING BUTTONS) DI KANAN BAWAH -->
+    <div class="position-fixed bottom-0 end-0 m-4 d-flex align-items-center gap-2" style="z-index: 1050;">
+        <a href="https://wa.me/6282227039899" target="_blank" class="btn btn-success rounded-circle d-flex align-items-center justify-content-center shadow-lg" style="width: 56px; height: 56px; background-color: #2ecc71; border: none;">
+            <i class="bi bi-whatsapp fs-3 text-white"></i>
+        </a>
+        <a href="#" class="btn btn-danger rounded-3 d-flex align-items-center justify-content-center shadow-lg" style="width: 42px; height: 42px; background-color: #e74c3c; border: none;">
+            <i class="bi bi-arrow-up text-white fs-5"></i>
+        </a>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

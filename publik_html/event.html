@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eksplorasi Kejuaraan - EventFTI</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0d6efd;
+            --btn-orange: #f39c12;
+            --filter-bg: #f8f9fa;
+        }
+        .navbar {
+            background-color: #1a1a1a !important;
+            padding: 15px 0;
+        }
+        .btn-orange {
+            background-color: var(--btn-orange);
+            color: white;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+        /* Style Bar Filter Sesuai Screenshot SIMPBTI */
+        .filter-container {
+            background-color: #f4f6f9;
+            border-radius: 24px;
+            padding: 30px;
+        }
+        .badge-status {
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+        .search-input-group {
+            position: relative;
+        }
+        .search-input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+        }
+        .search-input-group input {
+            padding-left: 45px;
+            border-radius: 8px;
+            height: 48px;
+        }
+        .filter-select {
+            height: 48px;
+            border-radius: 8px;
+            color: #495057;
+        }
+        /* Style Kartu Horizontal Lebar Sesuai Gambar */
+        .horizontal-event-card {
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            background-color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .horizontal-event-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05) !important;
+        }
+        .event-img-wrapper {
+            position: relative;
+            min-height: 100%;
+        }
+        .event-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 280px;
+        }
+        .card-badge-top {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        .card-badge-status {
+            position: absolute;
+            top: 45px;
+            left: 15px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- NAVBAR UTAMA -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4 text-white" href="index.html">Event<span class="text-primary">FTI</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto text-uppercase fw-semibold" style="font-size: 0.85rem;">
+                    <li class="nav-item"><a class="nav-link text-white-50" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link active text-white" href="event.html">Kejuaraan</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50" href="pendaftaran.html">Pendaftaran</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50" href="tentang.html">Tentang Fakultas</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50" href="informasi.html">Informasi</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50" href="kontak.html">Kontak</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="#" class="text-white text-decoration-none me-2 btn btn-link small">Masuk</a>
+                    <a href="pendaftaran.html" class="btn btn-orange px-3 py-1.5 text-uppercase small">Daftar</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- KONTEN UTAMA SATU HALAMAN PENUH -->
+    <main class="container py-5">
+        
+        <!-- Bar Status Atas -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+            <div class="d-flex align-items-center gap-2">
+                <span class="text-muted small">Menampilkan 29 kejuaraan publik yang bisa dijelajahi saat ini.</span>
+                <span class="badge bg-success badge-status">16 pendaftaran dibuka</span>
+                <span class="badge bg-primary badge-status">6 akan datang</span>
+            </div>
+            <button class="btn btn-info text-white fw-semibold rounded-pill px-4 small">Cek Piagam</button>
+        </div>
+
+        <!-- PANEL FILTER ATUR PENCARIAN (Persis Seperti Screenshot) -->
+        <section class="filter-container shadow-sm mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <span class="badge bg-warning text-dark mb-1 px-3 py-1.5 rounded-pill fw-bold text-uppercase" style="font-size: 0.7rem; letter-spacing: 1px;">Filter Publik</span>
+                    <h3 class="fw-bold text-dark mb-0">Atur pencarian kejuaraan</h3>
+                </div>
+                <button class="btn btn-outline-secondary btn-sm bg-white rounded-pill px-3">Reset filter</button>
+            </div>
+
+            <form action="#" method="GET" class="row g-3">
+                <!-- Input Teks Cari Lomba -->
+                <div class="col-12 mb-2">
+                    <label class="form-label text-muted small fw-semibold">Cari kejuaraan atau kota</label>
+                    <div class="search-input-group">
+                        <i class="bi bi-search"></i>
+                        <input type="text" class="form-control" placeholder="Nama kejuaraan, kota, atau lokasi...">
+                    </div>
+                </div>
+
+                <!-- Dropdown Grade -->
+                <div class="col-md-4">
+                    <label class="form-label text-muted small fw-semibold">Grade</label>
+                    <select class="form-select filter-select">
+                        <option selected>Semua grade</option>
+                        <option value="A">Grade A (Nasional)</option>
+                        <option value="B">Grade B (Provinsi)</option>
+                    </select>
+                </div>
+
+                <!-- Dropdown Pendaftaran -->
+                <div class="col-md-4">
+                    <label class="form-label text-muted small fw-semibold">Pendaftaran</label>
+                    <select class="form-select filter-select">
+                        <option selected>Semua status</option>
+                        <option value="open">Pendaftaran dibuka</option>
+                        <option value="close">Pendaftaran ditutup</option>
+                    </select>
+                </div>
+
+                <!-- Dropdown Status Waktu -->
+                <div class="col-md-4">
+                    <label class="form-label text-muted small fw-semibold">Status waktu</label>
+                    <select class="form-select filter-select">
+                        <option selected>Semua waktu</option>
+                        <option value="coming">Akan datang</option>
+                        <option value="past">Selesai</option>
+                    </select>
+                </div>
+            </form>
+        </section>
+
+        <!-- DAFTAR KARTU HORIZONTAL LEBAR (Menyamping Sesuai Gambar) -->
+        <section class="d-grid gap-4">
+            
+            <!-- Kartu Lebar 1 -->
+            <article class="card horizontal-event-card shadow-sm">
+                <div class="row g-0">
+                    <div class="col-lg-4 position-relative">
+                        <div class="event-img-wrapper">
+                            <span class="card-badge-top bg-warning text-dark">GRADE B</span>
+                            <span class="card-badge-status bg-success text-white">Pendaftaran Buka</span>
+                            <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=600&auto=format&fit=crop" alt="Poster Web">
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="card-body p-4 h-100 d-flex flex-column justify-content-between text-start">
+                            <div>
+                                <span class="text-muted small mb-1 d-block"><i class="bi bi-geo-alt-fill text-danger me-1"></i>BANDUNG, JAWA BARAT</span>
+                                <h4 class="card-title fw-bold text-dark text-uppercase mb-3">INTERNATIONAL KSATRIA NUSANTARA PBTI SERIES 4 : BANDUNG</h4>
+                                <p class="text-muted small"><i class="bi bi-building-fill me-2"></i>GOR BANDUNG ARENA</p>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                                <div class="small">
+                                    <span class="text-muted d-block">TANGGAL PELAKSANAAN</span>
+                                    <span class="fw-bold text-dark">13 Juli 2026</span>
+                                </div>
+                                <a href="pendaftaran.html" class="btn btn-primary px-4 rounded-3 fw-semibold">Lihat Detail &bull; Daftar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Kartu Lebar 2 -->
+            <article class="card horizontal-event-card shadow-sm">
+                <div class="row g-0">
+                    <div class="col-lg-4 position-relative">
+                        <div class="event-img-wrapper">
+                            <span class="card-badge-top bg-warning text-dark">GRADE B</span>
+                            <span class="card-badge-status bg-primary text-white">Akan Datang</span>
+                            <img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?q=80&w=600&auto=format&fit=crop" alt="Poster AI">
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="card-body p-4 h-100 d-flex flex-column justify-content-between text-start">
+                            <div>
+                                <span class="text-muted small mb-1 d-block"><i class="bi bi-geo-alt-fill text-danger me-1"></i>LAMPUNG, BANDAR LAMPUNG</span>
+                                <h4 class="card-title fw-bold text-dark text-uppercase mb-3">INTERNATIONAL KSATRIA NUSANTARA PBTI SERIES 5 : LAMPUNG</h4>
+                                <p class="text-muted small"><i class="bi bi-building-fill me-2"></i>GSG UNI LAMPUNG</p>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                                <div class="small">
+                                    <span class="text-muted d-block">TANGGAL PELAKSANAAN</span>
+                                    <span class="fw-bold text-dark">28 Juli 2026</span>
+                                </div>
+                                <a href="pendaftaran.html" class="btn btn-primary px-4 rounded-3 fw-semibold">Lihat Detail &bull; Daftar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+   <!-- FOOTER SAMA PERSIS SEPERTI SCREENSHOT SIMPBTI -->
+    <footer class="bg-white text-dark pt-5 pb-4 border-top">
+        <div class="container text-start">
+            <div class="row g-4">
+                
+                <!-- Kolom Kiri: Deskripsi & Kontak Portal -->
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <!-- Representasi Logo GRIND SIMPBTI dengan Teks EventFTI -->
+                    <h2 class="fw-bold mb-1 text-dark" style="letter-spacing: -1px;">EVENT<span class="text-primary">FTI</span></h2>
+                    <span class="text-uppercase fw-bold text-muted mb-3 d-block" style="font-size: 0.75rem; letter-spacing: 1.5px;">Ekosistem Kompetisi Digital</span>
+                    
+                    <p class="text-secondary small col-md-10 lh-base mb-4">
+                        Platform publik dan operasional untuk kejuaraan, dojang, ranking nasional, dan pembinaan teknologi Fakultas Teknologi Informasi dalam satu ekosistem digital yang lebih rapi.
+                    </p>
+                    
+                    <div class="text-secondary small lh-sm">
+                        <p class="mb-1 fw-semibold text-dark">Fakultas Teknologi Informasi UMBY</p>
+                        <p class="mb-3 text-uppercase">KAMPUS 3 UNIVERSITAS MERCU BUANA YOGYAKARTA, KABUPATEN SLEMAN, DI YOGYAKARTA</p>
+                        <p class="mb-1"><a href="mailto:support@eventfti.id" class="text-reset text-decoration-none">support@eventfti.id</a></p>
+                        <p class="mb-0">0822-2703-9899</p>
+                    </div>
+                </div>
+
+                <!-- Kolom Tengah 1: Navigasi -->
+                <div class="col-md-4 col-lg-2">
+                    <h6 class="fw-bold text-dark mb-3">Navigasi</h6>
+                    <ul class="list-unstyled d-grid gap-2 small">
+                        <li><a href="index.html" class="text-secondary text-decoration-none">Beranda</a></li>
+                        <li><a href="event.html" class="text-secondary text-decoration-none">Kejuaraan</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Dojang</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Galeri Kejuaraan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom Tengah 2: Direktori Publik -->
+                <div class="col-md-4 col-lg-2">
+                    <h6 class="fw-bold text-dark mb-3">Direktori Publik</h6>
+                    <ul class="list-unstyled d-grid gap-2 small">
+                        <li><a href="#" class="text-secondary text-decoration-none">Peringkat Nasional</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Kenaikan Tingkat</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Verifikasi Piagam</a></li>
+                        <li><a href="kontak.html" class="text-secondary text-decoration-none">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom Kanan: Bantuan & Sosial Media -->
+                <div class="col-md-4 col-lg-2">
+                    <h6 class="fw-bold text-dark mb-3">Bantuan</h6>
+                    <ul class="list-unstyled d-grid gap-2 small mb-3">
+                        <li><a href="#" class="text-secondary text-decoration-none">Bantuan</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Kebijakan Privasi</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Masuk Admin</a></li>
+                    </ul>
+                    <!-- Tombol Lingkaran Sosial Media -->
+                    <div class="d-flex gap-2 pt-2">
+                        <a href="#" class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px; border-color: #dee2e6;"><i class="bi bi-instagram text-dark"></i></a>
+                        <a href="#" class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px; border-color: #dee2e6;"><i class="bi bi-globe text-dark"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Garis Batas Bawah -->
+            <hr class="my-4" style="color: #dee2e6;">
+
+            <!-- Bagian Hak Cipta & Dokumen Legal -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center small text-secondary">
+                <p class="mb-0">2026 &copy; EventFTI. Support by Fakultas Teknologi Informasi UMBY</p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-reset text-decoration-none">Privasi</a>
+                    <a href="#" class="text-reset text-decoration-none">Ketentuan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOMBOL MELAYANG (FLOATING BUTTONS) DI KANAN BAWAH -->
+    <div class="position-fixed bottom-0 end-0 m-4 d-flex align-items-center gap-2" style="z-index: 1050;">
+        <!-- Tombol WhatsApp (Hijau Lingkaran) -->
+        <a href="https://wa.me/6282227039899" target="_blank" class="btn btn-success rounded-circle d-flex align-items-center justify-content-center shadow-lg" style="width: 56px; height: 56px; background-color: #2ecc71; border: none;">
+            <i class="bi bi-whatsapp fs-3 text-white"></i>
+        </a>
+        <!-- Tombol Scroll ke Atas (Jingga Kotak Melengkung) -->
+        <a href="#" class="btn btn-danger rounded-3 d-flex align-items-center justify-content-center shadow-lg" style="width: 42px; height: 42px; background-color: #e74c3c; border: none;">
+            <i class="bi bi-arrow-up text-white fs-5"></i>
+        </a>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

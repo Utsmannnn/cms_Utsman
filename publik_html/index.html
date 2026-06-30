@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventFTI - Platform Manajemen Event & Lomba</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0d6efd;
+            --btn-green: #2ecc71;
+            --btn-orange: #f39c12;
+        }
+        .navbar {
+            background-color: #1a1a1a !important;
+            padding: 15px 0;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
+            color: white;
+            padding: 100px 0 60px 0;
+        }
+        .btn-green {
+            background-color: var(--btn-green);
+            color: white;
+            font-weight: 600;
+            border-radius: 30px;
+            padding: 10px 24px;
+        }
+        .btn-green:hover {
+            background-color: #27ae60;
+            color: white;
+        }
+        .btn-orange {
+            background-color: var(--btn-orange);
+            color: white;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+        .feature-icon-box {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            backdrop-filter: blur(5px);
+        }
+        .event-card img {
+            height: 380px;
+            object-fit: cover;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+        .event-card {
+            border: none;
+            border-radius: 12px;
+            transition: transform 0.2s;
+        }
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+        .stat-box {
+            border-right: 1px solid #dee2e6;
+        }
+        .stat-box:last-child {
+            border-right: none;
+        }
+        @media (max-width: 768px) {
+            .stat-box { border-right: none; border-bottom: 1px solid #dee2e6; padding-bottom: 20px; }
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- NAVBAR UTAMA -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4 text-white" href="index.html">Event<span class="text-primary">FTI</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto text-uppercase fw-semibold" style="font-size: 0.85rem;">
+                    <li class="nav-item"><a class="nav-link active text-white" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50" href="event.html">Kejuaraan</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50" href="pendaftaran.html">Pendaftaran</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50" href="tentang.html">Tentang Fakultas</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50" href="informasi.html">Informasi</a></li>
+                    <li class="nav-item"><a class="nav-link text-white-50" href="kontak.html">Kontak</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="#" class="text-white text-decoration-none me-2 btn btn-link small">Masuk</a>
+                    <a href="pendaftaran.html" class="btn btn-orange px-3 py-1.5 text-uppercase small">Daftar</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION ALA SIMPBTI -->
+    <header class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 text-start mb-5 mb-lg-0">
+                    <span class="text-uppercase fw-bold text-white-50 small tracking-wider">Platform Digital Terlengkap</span>
+                    <h1 class="display-3 fw-bold text-white mt-2 mb-3">Kejuaraan<br>Anda</h1>
+                    <p class="fs-5 text-white-50 mb-4 col-md-10">
+                        Manajemen event, pembinaan, dan perlombaan akademik dalam satu platform terpadu untuk ekosistem Fakultas Teknologi Informasi yang lebih rapi dan mudah dijelajahi.
+                    </p>
+                    <div class="d-flex gap-3 mb-5">
+                        <a href="event.html" class="btn btn-green shadow-sm">Lihat Kejuaraan</a>
+                        <a href="#" class="btn btn-outline-light rounded-5 px-4 fw-semibold">Lihat Peringkat</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 3 Poin Fitur Banner -->
+            <div class="row g-4 mt-2">
+                <div class="col-md-4">
+                    <div class="feature-icon-box d-flex align-items-start gap-3">
+                        <i class="bi bi-diagram-3-fill fs-3 text-primary"></i>
+                        <div>
+                            <h6 class="fw-bold mb-1 text-white">Integrasi Nasional</h6>
+                            <p class="small text-white-50 mb-0">Event, ranking, dan komunitas terhubung sistem pusat.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-icon-box d-flex align-items-start gap-3">
+                        <i class="bi bi-patch-check-fill fs-3 text-primary"></i>
+                        <div>
+                            <h6 class="fw-bold mb-1 text-white">Data Terverifikasi</h6>
+                            <p class="small text-white-50 mb-0">Informasi publik lebih akurat, valid, dan tertata rapi.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-icon-box d-flex align-items-start gap-3">
+                        <i class="bi bi-clock-fill fs-3 text-primary"></i>
+                        <div>
+                            <h6 class="fw-bold mb-1 text-white">Akses 24/7</h6>
+                            <p class="small text-white-50 mb-0">Pantau update kompetisi kapan saja dari perangkat apa pun.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION KEJUARAAN PILIHAN -->
+    <section class="container py-5 mt-4">
+        <span class="text-uppercase text-primary fw-bold small">Kejuaraan Pilihan</span>
+        <h2 class="fw-bold mb-2">Kejuaraan Event FTI UMBY</h2>
+        <p class="text-muted mb-4">Temukan event yang sedang membuka pendaftaran, lihat lokasi dan jadwalkan keikutsertaan Anda.</p>
+        
+        <div class="row g-4">
+            <!-- Kartu Event 1 -->
+
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+                <div>
+                    <span class="text-primary fw-semibold small d-block mb-2">
+                        <i class="bi bi-calendar3 me-2"></i>13 Juli 2026 • YOGYAKARTA
+                    </span>
+                    <h5 class="card-title fw-bold mb-3 text-uppercase" style="min-height: 48px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                        LOMBA DESAIN WEB NASIONAL FTI 2026
+                    </h5>
+                    <p class="card-text text-muted small" style="min-height: 60px;">
+                        Kompetisi perancangan antarmuka digital UI/UX skala nasional antar mahasiswa.
+                    </p>
+                </div>
+                <div class="mt-auto">
+                    <a href="pendaftaran.html" class="btn btn-outline-primary btn-sm w-100 rounded-3 py-2 fw-semibold">
+                        Lihat Detail &bull; Daftar
+                    </a>
+                </div>
+            </div>
+            <!-- Kartu Event 2 -->
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+                <div>
+                    <span class="text-primary fw-semibold small d-block mb-2">
+                        <i class="bi bi-calendar3 me-2"></i>13 Juli 2026 • YOGYAKARTA
+                    </span>
+                    <h5 class="card-title fw-bold mb-3 text-uppercase" style="min-height: 48px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                        LOMBA DESAIN WEB NASIONAL FTI 2026
+                    </h5>
+                    <p class="card-text text-muted small" style="min-height: 60px;">
+                        Kompetisi perancangan antarmuka digital UI/UX skala nasional antar mahasiswa.
+                    </p>
+                </div>
+                <div class="mt-auto">
+                    <a href="pendaftaran.html" class="btn btn-outline-primary btn-sm w-100 rounded-3 py-2 fw-semibold">
+                        Lihat Detail &bull; Daftar
+                    </a>
+                </div>
+            </div>
+            <!-- Kartu Event 3 -->
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+                <div>
+                    <span class="text-primary fw-semibold small d-block mb-2">
+                        <i class="bi bi-calendar3 me-2"></i>13 Juli 2026 • YOGYAKARTA
+                    </span>
+                    <h5 class="card-title fw-bold mb-3 text-uppercase" style="min-height: 48px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                        LOMBA DESAIN WEB NASIONAL FTI 2026
+                    </h5>
+                    <p class="card-text text-muted small" style="min-height: 60px;">
+                        Kompetisi perancangan antarmuka digital UI/UX skala nasional antar mahasiswa.
+                    </p>
+                </div>
+                <div class="mt-auto">
+                    <a href="pendaftaran.html" class="btn btn-outline-primary btn-sm w-100 rounded-3 py-2 fw-semibold">
+                        Lihat Detail &bull; Daftar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION DATA NYATA (STATISTIK) -->
+    <section class="bg-white py-5 my-4 border-top border-bottom shadow-sm">
+        <div class="container">
+            <span class="text-uppercase text-muted fw-bold small d-block mb-1">Skala Ekosistem</span>
+            <h2 class="fw-bold mb-5">Data nyata dari platform yang terus berkembang</h2>
+            
+            <div class="row g-4 text-center">
+                <div class="col-md-3 stat-box">
+                    <h1 class="display-5 fw-bold text-dark">1.676</h1>
+                    <p class="text-muted small mb-0">Komunitas Mahasiswa</p>
+                </div>
+                <div class="col-md-3 stat-box">
+                    <h1 class="display-5 fw-bold text-dark">34.211</h1>
+                    <p class="text-muted small mb-0">Total Anggota Aktif</p>
+                </div>
+                <div class="col-md-3 stat-box">
+                    <h1 class="display-5 fw-bold text-dark">28.609</h1>
+                    <p class="text-muted small mb-0">Peserta Terdaftar</p>
+                </div>
+                <div class="col-md-3 stat-box">
+                    <h1 class="display-5 fw-bold text-dark">29</h1>
+                    <p class="text-muted small mb-0">Total Kejuaraan Selesai</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <!-- FOOTER SAMA PERSIS SEPERTI SCREENSHOT SIMPBTI -->
+    <footer class="bg-white text-dark pt-5 pb-4 border-top">
+        <div class="container text-start">
+            <div class="row g-4">
+                
+                <!-- Kolom Kiri: Deskripsi & Kontak Portal -->
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <!-- Representasi Logo GRIND SIMPBTI dengan Teks EventFTI -->
+                    <h2 class="fw-bold mb-1 text-dark" style="letter-spacing: -1px;">EVENT<span class="text-primary">FTI</span></h2>
+                    <span class="text-uppercase fw-bold text-muted mb-3 d-block" style="font-size: 0.75rem; letter-spacing: 1.5px;">Ekosistem Kompetisi Digital</span>
+                    
+                    <p class="text-secondary small col-md-10 lh-base mb-4">
+                        Platform publik dan operasional untuk kejuaraan, dojang, ranking nasional, dan pembinaan teknologi Fakultas Teknologi Informasi dalam satu ekosistem digital yang lebih rapi.
+                    </p>
+                    
+                    <div class="text-secondary small lh-sm">
+                        <p class="mb-1 fw-semibold text-dark">Fakultas Teknologi Informasi UMBY</p>
+                        <p class="mb-3 text-uppercase">KAMPUS 3 UNIVERSITAS MERCU BUANA YOGYAKARTA, KABUPATEN SLEMAN, DI YOGYAKARTA</p>
+                        <p class="mb-1"><a href="mailto:support@eventfti.id" class="text-reset text-decoration-none">support@eventfti.id</a></p>
+                        <p class="mb-0">0822-2703-9899</p>
+                    </div>
+                </div>
+
+                <!-- Kolom Tengah 1: Navigasi -->
+                <div class="col-md-4 col-lg-2">
+                    <h6 class="fw-bold text-dark mb-3">Navigasi</h6>
+                    <ul class="list-unstyled d-grid gap-2 small">
+                        <li><a href="index.html" class="text-secondary text-decoration-none">Beranda</a></li>
+                        <li><a href="event.html" class="text-secondary text-decoration-none">Kejuaraan</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Dojang</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Galeri Kejuaraan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom Tengah 2: Direktori Publik -->
+                <div class="col-md-4 col-lg-2">
+                    <h6 class="fw-bold text-dark mb-3">Direktori Publik</h6>
+                    <ul class="list-unstyled d-grid gap-2 small">
+                        <li><a href="#" class="text-secondary text-decoration-none">Peringkat Nasional</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Kenaikan Tingkat</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Verifikasi Piagam</a></li>
+                        <li><a href="kontak.html" class="text-secondary text-decoration-none">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom Kanan: Bantuan & Sosial Media -->
+                <div class="col-md-4 col-lg-2">
+                    <h6 class="fw-bold text-dark mb-3">Bantuan</h6>
+                    <ul class="list-unstyled d-grid gap-2 small mb-3">
+                        <li><a href="#" class="text-secondary text-decoration-none">Bantuan</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Kebijakan Privasi</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Masuk Admin</a></li>
+                    </ul>
+                    <!-- Tombol Lingkaran Sosial Media -->
+                    <div class="d-flex gap-2 pt-2">
+                        <a href="#" class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px; border-color: #dee2e6;"><i class="bi bi-instagram text-dark"></i></a>
+                        <a href="#" class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px; border-color: #dee2e6;"><i class="bi bi-globe text-dark"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Garis Batas Bawah -->
+            <hr class="my-4" style="color: #dee2e6;">
+
+            <!-- Bagian Hak Cipta & Dokumen Legal -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center small text-secondary">
+                <p class="mb-0">2026 &copy; EventFTI. Support by Fakultas Teknologi Informasi UMBY</p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-reset text-decoration-none">Privasi</a>
+                    <a href="#" class="text-reset text-decoration-none">Ketentuan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOMBOL MELAYANG (FLOATING BUTTONS) DI KANAN BAWAH -->
+    <div class="position-fixed bottom-0 end-0 m-4 d-flex align-items-center gap-2" style="z-index: 1050;">
+        <!-- Tombol WhatsApp (Hijau Lingkaran) -->
+        <a href="https://wa.me/6282227039899" target="_blank" class="btn btn-success rounded-circle d-flex align-items-center justify-content-center shadow-lg" style="width: 56px; height: 56px; background-color: #2ecc71; border: none;">
+            <i class="bi bi-whatsapp fs-3 text-white"></i>
+        </a>
+        <!-- Tombol Scroll ke Atas (Jingga Kotak Melengkung) -->
+        <a href="#" class="btn btn-danger rounded-3 d-flex align-items-center justify-content-center shadow-lg" style="width: 42px; height: 42px; background-color: #e74c3c; border: none;">
+            <i class="bi bi-arrow-up text-white fs-5"></i>
+        </a>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

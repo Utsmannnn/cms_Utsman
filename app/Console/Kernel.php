@@ -12,7 +12,13 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        // $schedule->command('inspire')->hourly();
+        $schedule->call(function () {
+            \App\Models\Event::where('start_date', '<', now()->subDays(7)->toDateString())
+                ->get()
+                ->each(function ($event) {
+                    $event->delete();
+                });
+        })->daily();
     }
 
     /**

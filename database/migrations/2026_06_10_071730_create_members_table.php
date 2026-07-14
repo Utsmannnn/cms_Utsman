@@ -12,12 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('members', function (Blueprint $table) {
-        $table->id();
-        $table->string('role')->default('peserta');
-        $table->string('name');
-        $table->string('phone')->unique();
-        $table->string('email')->nullable();
-        $table->timestamps();
+            $table->id();
+            $table->string('nim')->unique(); // NIM (Nomor Induk Mahasiswa) / ID Anggota
+            $table->string('role')->default('peserta');
+            $table->string('name');
+            $table->string('phone')->unique();
+            $table->string('email')->nullable();
+            $table->timestamps();
         });
     }
 

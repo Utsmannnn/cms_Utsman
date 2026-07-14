@@ -19,6 +19,17 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        try {
+            // Hapus otomatis event yang sudah selesai lebih dari 7 hari (1 minggu)
+            if (\Illuminate\Support\Facades\Schema::hasTable('events')) {
+                \App\Models\Event::where('start_date', '<', now()->subDays(7)->toDateString())
+                    ->get()
+                    ->each(function ($event) {
+                        $event->delete();
+                    });
+            }
+        } catch (\Exception $e) {
+            // Silently catch exceptions during database migrations
+        }
     }
 }

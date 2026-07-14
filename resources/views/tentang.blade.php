@@ -4,6 +4,16 @@
 
 @section('custom_css')
 <style>
+    :root {
+        --primary: #2563EB;
+        --primary-light: #EFF6FF;
+        --border: #E2E8F0;
+        --radius-card: 24px;
+        --text-1: #0F172A;
+        --text-2: #475569;
+        --shadow-premium: 0 10px 30px rgba(15, 23, 42, 0.03);
+    }
+
     /* Layout Ramping & Elegan */
     .faculty-container {
         max-width: 1140px; /* Ukuran pas, besar tapi tidak melebar ke ujung layar */
@@ -17,7 +27,7 @@
         font-size: 13px;
         font-weight: 800;
         letter-spacing: 1.5px;
-        color: #0d6efd;
+        color: var(--primary);
         text-transform: uppercase;
         display: block;
         margin-bottom: 8px;
@@ -25,7 +35,7 @@
     .section-title {
         font-size: 36px;
         font-weight: 900;
-        color: #0f172a;
+        color: var(--text-1);
         line-height: 1.2;
         letter-spacing: -0.5px;
     }
@@ -33,23 +43,23 @@
     /* Card Styling */
     .info-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 24px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
         padding: 40px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        box-shadow: var(--shadow-premium);
         height: 100%;
         transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
     .info-card:hover {
         transform: translateY(-5px);
-        box-shadow: 0 20px 40px rgba(13, 110, 253, 0.08);
+        box-shadow: 0 20px 40px rgba(37, 99, 235, 0.08);
     }
     
     .icon-box {
         width: 64px;
         height: 64px;
-        background-color: #eff6ff;
-        color: #0d6efd;
+        background-color: var(--primary-light);
+        color: var(--primary);
         border-radius: 16px;
         display: flex;
         align-items: center;
@@ -67,7 +77,7 @@
         position: relative;
         padding-left: 32px;
         margin-bottom: 16px;
-        color: #475569;
+        color: var(--text-2);
         line-height: 1.7;
     }
     .custom-list li::before {
@@ -76,7 +86,7 @@
         position: absolute;
         left: 0;
         top: 2px;
-        color: #0d6efd;
+        color: var(--primary);
         font-size: 18px;
     }
 </style>

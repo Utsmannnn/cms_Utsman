@@ -12,11 +12,20 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('events', function (Blueprint $table) {
-        $table->id();
-        $table->string('name');
-        $table->timestamp('date_event')->unique();
-        $table->timestamp('date_registration')->nullable();
-        $table->timestamps();
+            $table->id();
+            $table->string('title');
+            $table->string('location')->nullable();
+            $table->string('city')->nullable();
+            $table->date('start_date')->nullable();
+            $table->date('end_date')->nullable();
+            $table->string('status_time')->nullable(); // e.g. "Akan Datang"
+            $table->string('grade')->nullable(); // e.g. "GRADE A", "GRADE B"
+            $table->string('image')->nullable(); // poster image url/path
+            $table->text('description')->nullable();
+            $table->string('category')->nullable();
+            $table->string('organizer')->nullable();
+            $table->string('contact')->nullable();
+            $table->timestamps();
         });
     }
 

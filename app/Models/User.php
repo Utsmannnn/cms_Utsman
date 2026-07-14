@@ -21,6 +21,13 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'avatar',
+        'phone',
+        'bio',
+        'institution',
+        'nim_nip',
+        'is_confirmed_admin',
     ];
 
     /**

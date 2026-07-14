@@ -4,6 +4,19 @@
 
 @section('custom_css')
 <style>
+    :root {
+        --primary: #2563EB;
+        --primary-dark: #1D4ED8;
+        --primary-light: #EFF6FF;
+        --accent: #2563EB;
+        --text-1: #0F172A;
+        --text-2: #475569;
+        --border: #E2E8F0;
+        --radius-card: 20px;
+        --radius-input: 12px;
+        --shadow-premium: 0 10px 30px rgba(15, 23, 42, 0.03);
+    }
+
     .contact-layout-container {
         max-width: 1220px;
         margin: 0 auto;
@@ -13,20 +26,20 @@
 
     /* Styling Header */
     .contact-hero {
-        background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+        background: linear-gradient(135deg, #F8FAFC 0%, var(--primary-light) 100%);
         border-radius: 32px;
         padding: 60px 40px;
         text-align: center;
         margin-top: 40px;
         margin-bottom: 60px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid var(--border);
     }
 
     /* Styling Kartu Info */
     .info-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 20px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
         padding: 30px 24px;
         text-align: center;
         height: 100%;
@@ -34,14 +47,14 @@
     }
     .info-card:hover {
         transform: translateY(-5px);
-        box-shadow: 0 15px 30px rgba(13, 110, 253, 0.08);
-        border-color: #bfdbfe;
+        box-shadow: 0 15px 30px rgba(37, 99, 235, 0.08);
+        border-color: #BFDBFE;
     }
     .info-icon-wrapper {
         width: 64px;
         height: 64px;
-        background-color: #eff6ff;
-        color: #0d6efd;
+        background-color: var(--primary-light);
+        color: var(--primary);
         border-radius: 50%;
         display: flex;
         align-items: center;
@@ -52,22 +65,25 @@
 
     /* Styling Form */
     .custom-form-control {
-        background-color: #f8fafc;
-        border: 1px solid #e2e8f0;
-        border-radius: 12px;
-        padding: 16px 20px;
-        font-size: 15px;
+        background-color: #FAFBFC;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-input);
+        padding: 14px 20px;
+        font-size: 14px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         transition: all 0.2s;
     }
     .custom-form-control:focus {
         background-color: #ffffff;
-        border-color: #0d6efd;
-        box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
     }
     .form-label {
-        font-weight: 600;
-        color: #334155;
-        font-size: 14px;
+        font-weight: 700;
+        color: var(--text-2);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
         margin-bottom: 8px;
     }
 
@@ -75,8 +91,8 @@
     .map-container {
         border-radius: 24px;
         overflow: hidden;
-        border: 1px solid #e2e8f0;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-premium);
     }
 </style>
 @endsection

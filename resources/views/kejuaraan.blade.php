@@ -1,186 +1,6 @@
 @php
-    // 1. DATABASE DUMMY UTUH
-    $allEvents = [
-        [
-            'id' => 1,
-            'title' => 'INTERNATIONAL COMPUTING COMPETITION FTI SERIES 1 : YOGYAKARTA',
-            'location' => 'LAB ICT KAMPUS 3 UMBY',
-            'city' => 'YOGYAKARTA',
-            'start_date' => '2026-07-03', 
-            'end_date' => '2026-07-05',
-            'status_time' => 'Akan Datang',
-            'grade' => 'GRADE A',
-            'image' => 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=400&auto=format&fit=crop',
-            'description' => 'Kompetisi komputasi internasional yang mempertemukan mahasiswa berbakat di bidang Software Engineering, Incremental Development Model, dan penyelesaian algoritma kompleks menggunakan Extreme Programming (XP).',
-            'category' => 'Sains & Teknologi',
-            'organizer' => 'Badan Eksekutif Mahasiswa FTI UMBY',
-            'contact' => '0812-3456-7890 (Admin FTI)'
-        ],
-        [
-            'id' => 2,
-            'title' => 'NATIONAL UI/UX DESIGN CHAMPIONSHIP SIMPBTI SERIES 2 : SLEMAN',
-            'location' => 'AULA UTAMA MERCU BUANA',
-            'city' => 'SLEMAN',
-            'start_date' => '2026-06-28', 
-            'end_date' => '2026-06-30',
-            'status_time' => 'Akan Datang',
-            'grade' => 'GRADE B',
-            'image' => 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=400&auto=format&fit=crop',
-            'description' => 'Perlombaan perancangan antarmuka digital berskala nasional. Peserta dituntut membuat solusi visual yang intuitif untuk sistem informasi pendidikan dengan pendekatan User-Centered Design.',
-            'category' => 'Desain Digital',
-            'organizer' => 'Himpunan Mahasiswa Sistem Informasi',
-            'contact' => '0812-9876-5432 (Admin HMSI)'
-        ],
-        [
-            'id' => 3,
-            'title' => 'HACKATHON DEEP LEARNING & AI INNOVATION SERIES 3 : BANDUNG',
-            'location' => 'TELECOMMUNICATION CONVENTION HALL',
-            'city' => 'BANDUNG',
-            'start_date' => '2026-07-18', 
-            'end_date' => '2026-07-20',
-            'status_time' => 'Akan Datang',
-            'grade' => 'GRADE A',
-            'image' => 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=400&auto=format&fit=crop',
-            'description' => 'Kompetisi intensif 48 jam untuk merancang model kecerdasan buatan terapan. Sangat cocok untuk implementasi Convolutional Neural Networks (CNN) dalam klasifikasi citra agrikultur.',
-            'category' => 'Artificial Intelligence',
-            'organizer' => 'Pusat Riset AI FTI',
-            'contact' => '0857-4433-2211 (Riset AI)'
-        ],
-        [
-            'id' => 4,
-            'title' => 'DATABASE ADMINISTRATION COMPETITION FTI SERIES 4 : JAKARTA',
-            'location' => 'GREGORIOUS HALL KAMPUS UTAMA',
-            'city' => 'JAKARTA',
-            'start_date' => '2026-07-25', 
-            'end_date' => '2026-07-27',
-            'status_time' => 'Akan Datang',
-            'grade' => 'GRADE B',
-            'image' => 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=400&auto=format&fit=crop',
-            'description' => 'Kompetisi administrasi basis data berskala regional yang menantang akurasi perancangan, arsitektur, optimasi query, dan skalabilitas data untuk sistem enterprise.',
-            'category' => 'Basis Data',
-            'organizer' => 'Laboratorium Terpadu UMBY',
-            'contact' => '0821-5566-7788 (Lab FTI)'
-        ],
-        [
-            'id' => 5,
-            'title' => 'EXTREME PROGRAMMING SPEED CODING CHALLENGE SERIES 5 : SURABAYA',
-            'location' => 'DOCK DIGITAL ARENA',
-            'city' => 'SURABAYA',
-            'start_date' => '2026-06-25', 
-            'end_date' => '2026-06-30',
-            'status_time' => 'Akan Datang',
-            'grade' => 'GRADE A',
-            'image' => 'https://images.unsplash.com/photo-1605810230434-7631ac76ec81?q=80&w=400&auto=format&fit=crop',
-            'description' => 'Lomba pemrograman cepat berbasis tim dengan adopsi penuh nilai-nilai Extreme Programming (XP) seperti kolaborasi intensif, kesederhanaan, dan umpan balik kilat.',
-            'category' => 'Sains & Teknologi',
-            'organizer' => 'Komunitas Open Source FTI',
-            'contact' => '0899-8877-6655 (KOS FTI)'
-        ],
-        [
-            'id' => 6,
-            'title' => 'CYBER SECURITY CAPTURE THE FLAG CHAMPIONSHIP SERIES 6 : SEMARANG',
-            'location' => 'GRAND BALAI KOTA CONVENTION',
-            'city' => 'SEMARANG',
-            'start_date' => '2026-08-12', 
-            'end_date' => '2026-08-14',
-            'status_time' => 'Akan Datang',
-            'grade' => 'GRADE B',
-            'image' => 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=400&auto=format&fit=crop',
-            'description' => 'Kompetisi keamanan siber berformat Capture The Flag (CTF) Jeopardy, menguji kemampuan enumerasi, kriptografi, reverse engineering, dan web exploitation.',
-            'category' => 'Cyber Security',
-            'organizer' => 'Divisi Siber Mahasiswa UMBY',
-            'contact' => '0877-1122-3344 (CTF Admin)'
-        ],
-        [
-            'id' => 7,
-            'title' => 'IT BUSINESS PLAN & DIGITAL ENTREPRENEURSHIP SERIES 7 : MALANG',
-            'location' => 'AUDITORIUM KAMPUS INNOVATIVE',
-            'city' => 'MALANG',
-            'start_date' => '2026-06-24', 
-            'end_date' => '2026-06-26',
-            'status_time' => 'Akan Datang',
-            'grade' => 'GRADE B',
-            'image' => 'https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=400&auto=format&fit=crop',
-            'description' => 'Kompetisi ide bisnis kreatif berbasis teknologi digital untuk memicu lahirnya startup muda yang inovatif dan solutif bagi pasar industri kreatif Indonesia.',
-            'category' => 'Bisnis & Startup',
-            'organizer' => 'Inkubator Bisnis UMBY',
-            'contact' => '0813-5544-3322 (Inkubator)'
-        ],
-        [
-            'id' => 8,
-            'title' => 'EMBEDDED SYSTEM & IOT SMART AGRICULTURE CHALLENGE SERIES 8 : SOLO',
-            'location' => 'LAB AGRO-TEKNOLOGI PUSAT',
-            'city' => 'SOLO',
-            'start_date' => '2026-08-30', 
-            'end_date' => '2026-09-02',
-            'status_time' => 'Akan Datang',
-            'grade' => 'GRADE A',
-            'image' => 'https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=400&auto=format&fit=crop',
-            'description' => 'Kompetisi IoT yang berfokus pada inovasi pertanian pintar. Merancang sistem otomasi sensor tanah, cuaca, dan irigasi terintegrasi dengan dasbor sistem informasi.',
-            'category' => 'Internet of Things',
-            'organizer' => 'Lab Mikrokontroler FTI',
-            'contact' => '0852-9900-1122 (Lab IOT)'
-        ]
-    ];
-
-    // 2. KONTROL WAKTU UTAMA SISTEM (Mengikuti hari ini)
     $currentDateSystem = strtotime(date('Y-m-d'));
-
-    // 3. PENGHITUNG BADGE OTOMATIS (Berapa yang buka, berapa yang akan datang)
-    $countBuka = 0;
-    $countSegera = 0;
-    foreach ($allEvents as $evt) {
-        $tBuka = strtotime($evt['start_date']);
-        $tBukaMinus7 = strtotime('-7 days', $tBuka);
-        
-        if ($currentDateSystem > $tBuka) {
-            // Sudah ditutup, tidak dihitung di badge "buka" atau "segera"
-        } elseif ($currentDateSystem >= $tBukaMinus7) {
-            $countBuka++; // Sedang Buka
-        } else {
-            $countSegera++; // Segera Datang
-        }
-    }
-
-    // 4. ROUTING & FILTER
-    $eventId = request('id');
-    $selectedEvent = null;
-    if (!empty($eventId)) {
-        foreach ($allEvents as $ev) {
-            if ($ev['id'] == $eventId) { $selectedEvent = $ev; break; }
-        }
-    }
-
-    $searchKeyword = request('search', '');
-    $selectedGrade = request('grade', 'Semua grade');
-    $selectedStatus = request('status', 'Semua status');
     $selectedTime = request('time', 'Semua waktu');
-
-    $events = array_filter($allEvents, function($event) use ($searchKeyword, $selectedGrade, $selectedStatus, $selectedTime, $currentDateSystem) {
-        $matchKeyword = true; $matchGrade = true; $matchStatus = true; $matchTime = true;
-
-        $tglBuka = strtotime($event['start_date']);
-        $tglBukaMinus7 = strtotime('-7 days', $tglBuka);
-        
-        // Penentuan Status Aktual untuk Filter
-        if ($currentDateSystem > $tglBuka) {
-            $actualStatus = 'Ditutup';
-        } elseif ($currentDateSystem >= $tglBukaMinus7) {
-            $actualStatus = 'Dibuka';
-        } else {
-            $actualStatus = 'Segera';
-        }
-
-        if (!empty($searchKeyword)) {
-            $matchKeyword = (strpos(strtolower($event['title']), strtolower($searchKeyword)) !== false) || 
-                           (strpos(strtolower($event['city']), strtolower($searchKeyword)) !== false);
-        }
-        if ($selectedGrade !== 'Semua grade') { $matchGrade = ($event['grade'] === $selectedGrade); }
-        if ($selectedStatus !== 'Semua status') { $matchStatus = ($actualStatus === $selectedStatus); }
-        if ($selectedTime !== 'Semua waktu') { $matchTime = (strtolower($event['status_time']) === strtolower($selectedTime)); }
-
-        return $matchKeyword && $matchGrade && $matchStatus && $matchTime;
-    });
 @endphp
 
 @extends('layouts.main')
@@ -189,30 +9,146 @@
 
 @section('custom_css')
 <style>
-    /* STYLING KESELURUHAN */
-    .custom-layout-container { max-width: 1440px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
-    .filter-card { border-radius: 32px !important; border: 1px solid #e2e8f0 !important; background-color: #f8fafc !important; padding: 48px !important; box-shadow: 0 10px 25px rgba(0,0,0,0.01) !important; }
-    .filter-badge { background-color: #fff7ed; color: #f59e0b; font-size: 14px; font-weight: 800; letter-spacing: 0.5px; padding: 8px 24px; border-radius: 30px; display: inline-block; }
-    .filter-card h4 { font-weight: 800 !important; color: #0f172a; font-size: 28px; }
-    .form-control, .form-select { padding: 14px 20px; font-size: 15px; border-radius: 12px; }
-    .grid-event-card { border: 1px solid #f1f5f9; border-radius: 32px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.04); background: #ffffff; transition: transform 0.3s ease, box-shadow 0.3s ease; }
-    .grid-event-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08); }
-    .poster-wrapper { position: relative; width: 100%; height: 100%; min-height: 380px; }
-    .poster-wrapper img { width: 100%; height: 100%; object-fit: cover; position: absolute; }
-    .status-badge-container { position: absolute; top: 20px; left: 20px; z-index: 10; display: flex; flex-direction: column; gap: 8px; }
-    .event-title-text { font-size: 22px; line-height: 1.4; height: 62px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; letter-spacing: -0.3px; }
-    .event-info-box { background-color: #f8fafc; border-radius: 16px; padding: 20px; }
-    .event-info-box .label { font-size: 11px; letter-spacing: 0.5px; }
-    .event-info-box .value { font-size: 15px; margin-top: 8px; }
+    /* Global Page Styling Sync */
+    :root {
+        --primary: #2563EB;
+        --primary-dark: #1D4ED8;
+        --primary-light: #EFF6FF;
+        --accent: #2563EB;
+        --text-1: #0F172A;
+        --text-2: #334155;
+        --text-3: #64748B;
+        --border: #E2E8F0;
+        --radius-card: 24px;
+        --radius-pill: 30px;
+        --radius-input: 12px;
+        --shadow-premium: 0 8px 24px rgba(15, 23, 42, 0.03);
+    }
+    
+    .custom-layout-container { max-width: 1220px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+    
+    .filter-card { 
+        border-radius: var(--radius-card) !important; 
+        border: 1px solid var(--border) !important; 
+        background-color: #ffffff !important; 
+        padding: 32px !important; 
+        box-shadow: var(--shadow-premium) !important; 
+    }
+    .filter-badge { 
+        background-color: var(--primary-light); 
+        color: var(--primary); 
+        font-size: 11px; 
+        font-weight: 800; 
+        letter-spacing: 0.8px; 
+        padding: 6px 16px; 
+        border-radius: var(--radius-pill); 
+        display: inline-block; 
+    }
+    .filter-card h4 { font-weight: 800 !important; color: var(--text-1); font-size: 22px; letter-spacing: -0.5px; }
+    
+    .form-control, .form-select { 
+        padding: 11px 16px; 
+        font-size: 14px; 
+        border-radius: var(--radius-input); 
+        border: 1.5px solid var(--border); 
+        background-color: #FAFBFC;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        background-color: #fff;
+    }
+    
+    .grid-event-card { 
+        border: 1px solid var(--border); 
+        border-radius: var(--radius-card); 
+        overflow: hidden; 
+        box-shadow: var(--shadow-premium); 
+        background: #ffffff; 
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
+    }
+    .grid-event-card:hover { 
+        transform: translateY(-5px); 
+        box-shadow: 0 16px 36px rgba(15, 23, 42, 0.06); 
+        border-color: rgba(37,99,235,0.15);
+    }
+    
+    .poster-wrapper { position: relative; width: 100%; height: 100%; min-height: 380px; overflow: hidden; }
+    .poster-wrapper img { width: 100%; height: 100%; object-fit: cover; position: absolute; transition: transform 0.5s ease; }
+    .grid-event-card:hover .poster-wrapper img { transform: scale(1.04); }
+    
+    .status-badge-container { position: absolute; top: 16px; left: 16px; z-index: 10; display: flex; flex-direction: column; gap: 6px; }
+    .badge-soft-grade {
+        background: rgba(255, 255, 255, 0.95);
+        color: var(--text-1);
+        font-weight: 800;
+        padding: 5px 12px;
+        border-radius: 8px;
+        font-size: 11px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+        display: inline-block;
+    }
+    .badge-soft-status {
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 8px;
+        font-size: 11px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+        display: inline-block;
+    }
+    
+    .status-buka { background: #ECFDF5; color: #059669; }
+    .status-segera { background: #EFF6FF; color: #2563EB; }
+    .status-tutup { background: #F1F5F9; color: #64748B; }
+
+    .event-title-text { 
+        font-size: 20px; 
+        line-height: 1.4; 
+        height: 56px; 
+        overflow: hidden; 
+        display: -webkit-box; 
+        -webkit-line-clamp: 2; 
+        -webkit-box-orient: vertical; 
+        letter-spacing: -0.4px; 
+        font-weight: 700;
+        color: var(--text-1);
+    }
+    
+    .event-info-box { background-color: #FAFBFC; border-radius: 16px; border: 1px solid var(--border); padding: 16px; }
+    .event-info-box .label { font-size: 10px; font-weight: 700; color: var(--text-3); letter-spacing: 0.5px; }
+    .event-info-box .value { font-size: 13px; font-weight: 700; color: var(--text-1); margin-top: 4px; }
     
     /* BUTTONS */
-    .btn-action-outline { border: 2px solid #e2e8f0; color: #475569; font-weight: 700; border-radius: 30px; padding: 10px 28px; font-size: 15px; background: transparent; text-decoration: none; }
-    .btn-action-outline:hover { background: #f8fafc; color: #0f172a; }
-    .btn-action-primary { background-color: #0d6efd; color: #ffffff; font-weight: 800; border-radius: 30px; padding: 10px 36px; font-size: 15px; border: none; text-decoration: none; }
-    .btn-action-primary:hover { background-color: #0b5ed7; color: #ffffff; }
+    .btn-action-outline { 
+        border: 1.5px solid var(--border); 
+        color: var(--text-2); 
+        font-weight: 700; 
+        border-radius: var(--radius-pill); 
+        padding: 9px 24px; 
+        font-size: 13px; 
+        background: #ffffff; 
+        text-decoration: none; 
+        transition: all 0.2s;
+    }
+    .btn-action-outline:hover { background: var(--bg-soft); color: var(--text-1); border-color: var(--text-3); }
     
-    .detail-poster-wrapper { border-radius: 32px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
-    .info-list-row { border-bottom: 1px solid #f1f5f9; padding: 18px 0; font-size: 16px; }
+    .btn-action-primary { 
+        background-color: var(--primary); 
+        color: #ffffff; 
+        font-weight: 700; 
+        border-radius: var(--radius-pill); 
+        padding: 9px 28px; 
+        font-size: 13px; 
+        border: none; 
+        text-decoration: none; 
+        transition: all 0.2s;
+        box-shadow: 0 4px 12px rgba(37,99,235,0.15);
+    }
+    .btn-action-primary:hover { background-color: var(--primary-dark); color: #ffffff; transform: translateY(-1px); }
+    
+    .detail-poster-wrapper { border-radius: var(--radius-card); overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,0.06); border: 1px solid var(--border); }
+    .info-list-row { border-bottom: 1px solid var(--border); padding: 14px 0; font-size: 14px; }
 </style>
 @endsection
 
@@ -233,19 +169,19 @@
                 if ($currentDateSystem > $detailTglBuka) {
                     $detailIsDitutup = true;
                     $detailBadgeText = "Pendaftaran Ditutup";
-                    $detailBadgeClass = "bg-secondary text-white";
+                    $detailBadgeClass = "status-tutup";
                 } elseif ($currentDateSystem >= $detailTglBukaMinus7) {
                     $detailIsOpened = true;
-                    $detailBadgeText = "Pendaftaran dibuka";
-                    $detailBadgeClass = "bg-success text-white";
+                    $detailBadgeText = "Pendaftaran Dibuka";
+                    $detailBadgeClass = "status-buka";
                 } else {
-                    $detailBadgeText = "Pendaftaran segera";
-                    $detailBadgeClass = "bg-warning text-dark";
+                    $detailBadgeText = "Pendaftaran Segera";
+                    $detailBadgeClass = "status-segera";
                 }
             @endphp
 
             <div class="pt-4 mb-5">
-                <a href="{{ url()->current() }}" class="text-primary fw-bold text-decoration-none" style="font-size: 18px;">
+                <a href="{{ url()->current() }}" class="text-primary fw-bold text-decoration-none" style="font-size: 16px;">
                     <i class="bi bi-arrow-left me-2"></i> Kembali ke Eksplorasi Kejuaraan
                 </a>
             </div>
@@ -255,14 +191,14 @@
                 <div class="col-lg-5">
                     <div class="detail-poster-wrapper position-relative">
                         <img src="{{ $selectedEvent['image'] }}" class="w-100 img-fluid" alt="Poster Detail" style="max-height: 600px; object-fit: cover;">
-                        <span class="badge bg-danger text-white position-absolute top-0 start-0 m-4 fw-bold px-4 py-2 rounded-pill fs-6">{{ $selectedEvent['grade'] }}</span>
+                        <span class="badge-soft-grade position-absolute top-0 start-0 m-4 fw-bold px-3 py-2 rounded shadow-sm" style="font-size: 12px; z-index:10;">{{ $selectedEvent['grade'] }}</span>
                     </div>
                 </div>
 
                 <div class="col-lg-7">
                     <div class="d-flex align-items-center gap-3 mb-3">
-                        <span class="badge {{ $detailBadgeClass }} px-4 py-2 rounded-pill fw-bold fs-6">{{ $detailBadgeText }}</span>
-                        <span class="text-muted fw-bold fs-6"><i class="bi bi-tags me-1"></i> {{ $selectedEvent['category'] }}</span>
+                        <span class="badge-soft-status {{ $detailBadgeClass }} px-3 py-1.5 rounded fw-bold fs-6">{{ $detailBadgeText }}</span>
+                        <span class="text-muted fw-bold fs-6"><i class="bi bi-tags me-1 text-primary"></i> {{ $selectedEvent['category'] }}</span>
                     </div>
                     
                     <h1 class="fw-bold text-dark lh-sm text-uppercase mb-4" style="font-weight: 900 !important; font-size: 40px; letter-spacing: -1px;">
@@ -489,18 +425,18 @@
                             
                             $isDitutup = false;
                             $isOpened = false;
-                            
+
                             if ($currentDateSystem > $tglBuka) {
                                 $isDitutup = true;
                                 $statusName = 'Pendaftaran Ditutup';
-                                $badgeClass = 'bg-secondary text-white';
+                                $badgeClass = 'status-tutup';
                             } elseif ($currentDateSystem >= $tglBukaMinus7) {
                                 $isOpened = true;
                                 $statusName = 'Pendaftaran Dibuka';
-                                $badgeClass = 'bg-success text-white';
+                                $badgeClass = 'status-buka';
                             } else {
                                 $statusName = 'Pendaftaran Segera';
-                                $badgeClass = 'bg-warning text-dark';
+                                $badgeClass = 'status-segera';
                             }
                         @endphp
                         
@@ -512,12 +448,12 @@
                                         <div class="poster-wrapper">
                                             <img src="{{ $row['image'] }}" alt="Poster">
                                             <div class="status-badge-container">
-                                                <span class="badge bg-danger text-white fw-bold px-3 py-2 rounded-pill shadow-sm" style="font-size: 12px;">{{ $row['grade'] }}</span>
-                                                <span class="badge {{ $badgeClass }} fw-bold px-3 py-2 rounded-pill shadow-sm" style="font-size: 12px;">{{ $statusName }}</span>
+                                                <span class="badge-soft-grade">{{ $row['grade'] }}</span>
+                                                <span class="badge-soft-status {{ $badgeClass }}">{{ $statusName }}</span>
                                             </div>
                                         </div>
                                     </div>
-
+ 
                                     <div class="col-md-7 p-4 p-xl-5 d-flex flex-column justify-content-between bg-white">
                                         <div>
                                             <div class="d-flex align-items-center gap-3 mb-3 text-muted fw-bold" style="font-size: 14px;">
@@ -531,7 +467,7 @@
                                             
                                             <p class="text-muted fs-6 mb-0 text-truncate"><i class="bi bi-building me-2"></i>{{ $row['location'] }}</p>
                                         </div>
-
+ 
                                         <div class="row g-3 my-4">
                                             <div class="col-6">
                                                 <div class="event-info-box h-100">
@@ -549,17 +485,39 @@
                                                     </span>
                                                 </div>
                                             </div>
+                                            {{-- Biaya Pendaftaran --}}
+                                            <div class="col-12">
+                                                <div class="event-info-box h-100 d-flex align-items-center justify-content-between">
+                                                    <div>
+                                                        <span class="d-block text-uppercase text-muted fw-bold label">Biaya Pendaftaran</span>
+                                                        @if(($row['registration_fee'] ?? 0) > 0)
+                                                            <span class="fw-bold d-block value" style="color:var(--primary); font-size:15px;">
+                                                                Rp {{ number_format($row['registration_fee'], 0, ',', '.') }}
+                                                            </span>
+                                                        @else
+                                                            <span class="fw-bold d-block value text-success">🎁 Gratis</span>
+                                                        @endif
+                                                    </div>
+                                                    @if(($row['registration_fee'] ?? 0) > 0)
+                                                        <span class="badge" style="background:#FFFBEB; color:#B45309; font-size:10px; font-weight:700; padding:5px 10px; border-radius:8px;">
+                                                            <i class="bi bi-whatsapp me-1"></i>Bayar via WA
+                                                        </span>
+                                                    @endif
+                                                </div>
+                                            </div>
                                         </div>
-
-                                        <div class="d-flex gap-3 justify-content-start border-top pt-4">
+ 
+                                        <div class="d-flex gap-2 justify-content-start border-top pt-4">
                                             @if($isDitutup)
-                                                <button type="button" class="btn btn-secondary rounded-pill fw-bold" data-bs-toggle="modal" data-bs-target="#closedGridModal">Ditutup</button>
+                                                <button type="button" class="btn btn-action-outline text-secondary" style="cursor:not-allowed;" disabled>Ditutup</button>
+                                            @elseif($isOpened)
+                                                <a href="{{ url('/pendaftaran?id=' . $row['id']) }}" class="btn btn-action-outline text-primary border-primary-subtle" style="background:var(--primary-light);">Daftar</a>
                                             @else
-                                                <a href="#" class="btn btn-action-outline">Antrian</a>
+                                                <button type="button" class="btn btn-action-outline text-warning border-warning-subtle" data-bs-toggle="modal" data-bs-target="#notOpenModalBeranda">Segera</button>
                                             @endif
-                                            <a href="{{ url()->current().'?id='.$row['id'] }}" class="btn btn-action-primary shadow-sm text-decoration-none">Detail</a>
+                                            <a href="{{ url()->current().'?id='.$row['id'] }}" class="btn btn-action-primary shadow-sm text-decoration-none">Detail Event</a>
                                         </div>
-
+ 
                                     </div>
                                 </div>
                             </div>

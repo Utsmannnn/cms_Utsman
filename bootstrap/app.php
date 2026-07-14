@@ -1,5 +1,17 @@
 <?php
 
+// Fallback OCI8 constants if the extension is not enabled in this PHP environment
+if (!defined('OCI_DEFAULT')) {
+    define('OCI_DEFAULT', 0);
+    define('OCI_D_LOB', 0);
+    define('OCI_B_BLOB', 0);
+    define('OCI_TEMP_BLOB', 0);
+    define('OCI_B_CURSOR', 0);
+    define('OCI_B_CLOB', 0);
+    define('OCI_TEMP_CLOB', 0);
+    define('OCI_COMMIT_ON_SUCCESS', 0);
+}
+
 /*
 |--------------------------------------------------------------------------
 | Create The Application
